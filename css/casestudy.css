@@ -18,7 +18,7 @@ body {
     background-color: black;
     line-height: 1.5;
     overflow-x: hidden;
-    font-family: Montserrat;
+    font-family: "Montserrat", "Gotham", sans-serif;
 }
 
 .design-deliverables {
@@ -58,6 +58,14 @@ body {
     display: inline-block;
     color: #000;
     margin-left: 12.5%;
+}
+
+.btns a:link {
+    color: #fff;
+}
+
+.btns a:visited {
+    color: #fff;
 }
 
 ul img {
