@@ -12,10 +12,11 @@ The site is one login page. The portfolio itself is in `room.json`, encrypted wi
 - `room.json`: the encrypted portfolio; `room.meta.json`: its size and version, so the page can show how much has arrived and never reads an old copy
 - `ground.wasm`: the encrypted Moon ground pictures, opened only when someone looks closely at the Moon inside the portfolio
 - `site.js`: shows the decrypted site from memory
-- `track.js`: the visit log (IP address and its approximate location, pages, clicks and scrolling; never the passphrase or anything typed)
+- `track.js`: the visit log (IP address and its approximate location, pages, clicks and scrolling, and which shared link or app a visit came from; never the passphrase or anything typed)
 - `404.html`: sends old links, and reloads inside the opened site, to the login page
+- `og.jpg`, `og-2.jpg`: the picture shown when the address is shared (the tags name `og-2.jpg`, through the visit log, which notes which app fetched it)
 - `vault/`: a folder no person is sent to; `robots.txt` asks crawlers to stay out, and visits to it are logged
 
-The previous site is kept on the `v1-archive` branch and the `v1-live-2026-12-29` tag. To go back, revert the commits made since that tag (`git revert --no-commit v1-live-2026-12-29..master`, then commit). That needs no force push.
+The previous site is commit 112e271 in this branch's history (the same files as 86b9db2, the old site's last commit). To go back, revert the commits made since then (`git revert --no-commit 112e271..master`, then commit). That needs no force push.
 
 The photo of the Earth's horizon and the Moon's surface and elevation maps are NASA's and in the public domain. Everything else is not licensed for reuse or AI training.
