@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://planmkjamhinlptlkgli.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>Stats · mykola.design</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/mm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stats.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<div class="app" id="app" data-state="boot">
+
+  <!-- Signing in, and the one-time link that sets the sign-in. -->
+  <main class="door" id="door" hidden>
+    <div class="door__in">
+      <a class="mark" href="../" aria-label="mykola.design">
+        <svg viewBox="0 0 833.02 650" aria-hidden="true" focusable="false"><path d="M0 650 L0 200 L87.5 200 L250 470.83 L380.2 253.83 L227.96 0 L330 0 L450 200 L570 0 L672.04 0 L500 286.84 L500 414.29 L700 200 L819.69 200 L633.02 400 L833.02 650 L720.97 650 L572.69 464.65 L500 542.52 L500 650 L400 650 L400 390.9 L274.54 600 L225.46 600 L100 390.9 L100 650Z"/></svg>
+      </a>
+
+      <form class="card" id="signin" novalidate hidden>
+        <h1>Visit log</h1>
+        <p class="lead">Sign in to see who came to mykola.design and what they opened.</p>
+        <label class="fld"><span>Email</span>
+          <input id="si-email" type="email" name="email" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        </label>
+        <label class="fld"><span>Password</span>
+          <input id="si-pass" type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <label class="chk"><input id="si-keep" type="checkbox"><span>Stay signed in on this browser</span></label>
+        <p class="say" id="si-say" role="alert"></p>
+        <button class="btn btn--main" type="submit">Sign in</button>
+        <p class="fine">This page is for the site's owner.</p>
+      </form>
+
+      <form class="card" id="setup" novalidate hidden>
+        <h1>Set your sign-in</h1>
+        <p class="lead" id="su-lead">Choose the email and password you will use for this page. The link works once.</p>
+        <label class="fld"><span>Email</span>
+          <input id="su-email" type="email" name="email" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        </label>
+        <label class="fld"><span>New password</span>
+          <input id="su-pass" type="password" name="new-password" autocomplete="new-password" minlength="12" required aria-describedby="su-hint">
+        </label>
+        <label class="fld"><span>Repeat it</span>
+          <input id="su-again" type="password" name="new-password-again" autocomplete="new-password" minlength="12" required>
+        </label>
+        <p class="fine" id="su-hint">12 to 72 characters. Only you will know it.</p>
+        <p class="say" id="su-say" role="alert"></p>
+        <button class="btn btn--main" type="submit">Save and sign in</button>
+      </form>
+
+      <div class="card" id="dead" hidden>
+        <h1>This link is used up</h1>
+        <p class="lead">A setup link works once and for a short time. Ask for a new one, or sign in if your sign-in is already set.</p>
+        <button class="btn" type="button" id="dead-go">Go to sign in</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- The log itself. -->
+  <div class="desk" id="desk" hidden>
+    <header class="bar">
+      <a class="bar__mark" href="../" aria-label="mykola.design">
+        <svg viewBox="0 0 833.02 650" aria-hidden="true" focusable="false"><path d="M0 650 L0 200 L87.5 200 L250 470.83 L380.2 253.83 L227.96 0 L330 0 L450 200 L570 0 L672.04 0 L500 286.84 L500 414.29 L700 200 L819.69 200 L633.02 400 L833.02 650 L720.97 650 L572.69 464.65 L500 542.52 L500 650 L400 650 L400 390.9 L274.54 600 L225.46 600 L100 390.9 L100 650Z"/></svg>
+      </a>
+      <nav class="tabs" aria-label="Views">
+        <a href="#/overview" data-view="overview">Overview</a>
+        <a href="#/map" data-view="map">Map</a>
+        <a href="#/visits" data-view="visits">Visits</a>
+        <a href="#/hotspots" data-view="hotspots">Hotspots</a>
+        <a href="#/bots" data-view="bots">Bots</a>
+      </nav>
+      <div class="bar__end">
+        <span class="bar__sample" id="sample-chip" hidden>Sample data</span>
+        <a class="live" id="live" href="#/visits?live=1" title="Active in the last two minutes" hidden></a>
+        <button class="icon" type="button" id="menu-btn" aria-haspopup="true" aria-expanded="false" aria-controls="menu" aria-label="Account and options">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="7" r="3.2"/><path d="M3.6 17c.8-3 3.3-4.6 6.4-4.6s5.6 1.6 6.4 4.6"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="menu" id="menu" hidden>
+      <p class="menu__who" id="menu-who"></p>
+      <label class="chk"><input id="opt-mine" type="checkbox"><span>Show my own visits</span></label>
+      <label class="chk" id="opt-test-row" hidden><input id="opt-test" type="checkbox"><span>Show test visits</span></label>
+      <div class="menu__own" id="own-row">
+        <p class="fine" id="own-say"></p>
+        <button class="btn btn--small" type="button" id="own-btn"></button>
+      </div>
+      <button class="btn btn--small" type="button" id="out-btn">Sign out</button>
+    </div>
+
+    <p class="sample" id="sample" hidden><b>Sample data.</b> Every visit in this preview is made up, to show how the page works. Nobody real is in it.</p>
+
+    <div class="scope" id="scope">
+      <h1 class="scope__title" id="title">Overview</h1>
+      <div class="range" role="group" aria-label="Period">
+        <button type="button" data-range="today">Today</button>
+        <button type="button" data-range="7d">7 days</button>
+        <button type="button" data-range="30d">30 days</button>
+        <button type="button" data-range="90d">90 days</button>
+        <button type="button" data-range="all">All</button>
+      </div>
+      <p class="scope__note" id="note" aria-live="polite"></p>
+    </div>
+
+    <main class="view" id="main" tabindex="-1"></main>
+    <div class="tip" id="tip" role="status" hidden></div>
+  </div>
+
+  <p class="boot" id="boot">Loading…</p>
+</div>
+
+<noscript><p class="nojs">This page needs JavaScript.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
