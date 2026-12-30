@@ -14,7 +14,7 @@ The site is one login page. The portfolio itself is in `room.json`, encrypted wi
 - `site.js`: shows the decrypted site from memory
 - `track.js`: the visit log (IP address and its approximate location, pages, clicks and scrolling, and which shared link or app a visit came from; never the passphrase or anything typed)
 - `404.html`: sends old links, and reloads inside the opened site, to the login page
-- `og.jpg`, `og-2.jpg`: the picture shown when the address is shared (the tags name `og-2.jpg`, through the visit log, which notes which app fetched it)
+- `og.jpg`, `og-2.jpg`, `og-3.jpg`: the picture shown when the address is shared (the tags name `og-3.jpg`, through the visit log, which notes which app fetched it; `og-2.jpg` stays for old links)
 - `vault/`: a folder no person is sent to; `robots.txt` asks crawlers to stay out, and visits to it are logged
 
 The previous site is commit 112e271 in this branch's history (the same files as 86b9db2, the old site's last commit). To go back, revert the commits made since then (`git revert --no-commit 112e271..master`, then commit). That needs no force push.
