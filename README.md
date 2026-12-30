@@ -1,16 +1,21 @@
 # mykola.design
 
-Source for [mykola.design](https://mykola.design), the portfolio of **Mykola Mykhailian**, an AI-native product designer and engineer in Palo Alto.
+The portfolio of Mykola Mykhailian, product designer for AI and data tools.
 
-Static HTML/CSS/JS served by GitHub Pages from `master`.
+The site is one login page. The portfolio itself is in `room.json`, encrypted with QuantumLock (built by Mykola Mykhailian): every page, its code, pictures, video and 3D, and the private visitor stats page. The Moon's close-up ground pictures are in `ground.wasm`, encrypted the same way, with its key inside `room.json`. The passphrase opens the portfolio in the visitor's browser and never leaves the device. Only the login page below is plain.
 
-| Path | Contents |
-|---|---|
-| `index.html` | Home |
-| `pages/` | Work, case studies, about, contact |
-| `css/`, `js/` | Styles and interactions |
-| `img/`, `svgs/` | Case-study imagery and icons |
+- `index.html`, `lock.css`, `lock.js`, `field.js`: the login page
+- `sky.js`, `stars.js`: the night sky behind it, stars that turn slowly about the Moon
+- `moon.js`, `moon-*.webp`: the Moon, a globe drawn in the browser from a surface map and an elevation map
+- `sats.js`, `sat3d.js`: small spacecraft drawn in 3D in the browser, now and then passing
+- `worker.js`, `wasm_exec.js`, `engine.json`: QuantumLock, compiled to WebAssembly
+- `room.json`: the encrypted portfolio; `room.meta.json`: its size and version, so the page can show how much has arrived and never reads an old copy
+- `ground.wasm`: the encrypted Moon ground pictures, opened only when someone looks closely at the Moon inside the portfolio
+- `site.js`: shows the decrypted site from memory
+- `track.js`: the visit log (IP address and its approximate location, pages, clicks and scrolling; never the passphrase or anything typed)
+- `404.html`: sends old links, and reloads inside the opened site, to the login page
+- `vault/`: a folder no person is sent to; `robots.txt` asks crawlers to stay out, and visits to it are logged
 
-Run it locally with any static server, for example `npx serve .`
+The previous site is kept on the `v1-archive` branch and the `v1-live-2026-12-29` tag. To go back, revert the commits made since that tag (`git revert --no-commit v1-live-2026-12-29..master`, then commit). That needs no force push.
 
-© Mykola Mykhailian. All rights reserved. The design work and imagery here may not be reused without permission.
+The photo of the Earth's horizon and the Moon's surface and elevation maps are NASA's and in the public domain. Everything else is not licensed for reuse or AI training.

@@ -1,0 +1,6 @@
+# The portfolio behind the login is private. It is not licensed for reuse or AI training.
+User-agent: *
+Disallow: /vault/
+Disallow: /room.json
+Disallow: /engine.json
+Disallow: /ground.wasm
